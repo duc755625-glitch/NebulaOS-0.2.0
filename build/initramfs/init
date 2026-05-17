@@ -1,0 +1,22 @@
+#!/bin/sh
+
+mount -t proc none /proc
+mount -t sysfs none /sys
+mount -t devtmpfs none /dev
+
+echo
+echo "[NebulaOS] Stage E booting..."
+echo
+
+sleep 2
+
+mkdir -p /newroot
+
+mount /dev/sda /newroot || {
+    echo "[NebulaOS] mount failed"
+    exec sh
+}
+
+echo "[NebulaOS] switching root..."
+
+exec switch_root /newroot /init

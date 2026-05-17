@@ -1,0 +1,7 @@
+#!/bin/sh
+echo "[NebulaOS] INIT OK"
+mount -t proc none /proc
+mount -t sysfs none /sys
+
+echo "[NebulaOS] Stage B shell ready"
+exec /bin/sh
